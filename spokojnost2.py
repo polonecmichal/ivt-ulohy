@@ -16,10 +16,8 @@ for line in txt:
 spokojmax = (max(spokoj, key=spokoj.get))
 nespokojmax = (max(nespokoj, key=nespokoj.get))
 
-
-
 print(spokojmax, spokoj[spokojmax])
-print(nespokojmax, spokoj[nespokojmax])
+print(nespokojmax, nespokoj[nespokojmax])
 
 for hodiny in spokoj:
     spokoj[hodiny] = str(round((int(spokoj.get(hodiny))/lc)*100, 2)) + '%'
