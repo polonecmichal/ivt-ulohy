@@ -10,6 +10,8 @@ canvas.pack()
 class Palicka:
     def __init__(self, canvas, x, y, dx, dy, color):
         self.id = canvas.create_rectangle(x, y, x + dx, y + dy, fill=color, outline=color)
+        if dx > dy:
+            self.id = canvas.create_polygon(x-dy//2, y +dy//2,x,y,x+dx//2,y+dy//2,x+dx,y+dy,x,y+dy)
         self.canvas = canvas
 
     def on(self):
@@ -17,7 +19,6 @@ class Palicka:
 
     def off(self):
         self.canvas.itemconfig(self.id, state='hidden')
-
 
 class Segment:
     def __init__(self, canvas, x, y, s, b, color):
@@ -79,24 +80,19 @@ class Segment:
             self.showall()
             self.sticks[5].off()
 
-
-seg_h1 = Segment(canvas, 20, 100, 20, 80, 'green')
-seg_h2 = Segment(canvas, 170, 100, 20, 80, 'green')
-
-seg_m1 = Segment(canvas, 340, 100, 20, 80, 'green')
-seg_m2 = Segment(canvas, 490, 100, 20, 80, 'green')
-
-seg_s1 = Segment(canvas, 660, 100, 20, 80, 'green')
-seg_s2 = Segment(canvas, 810, 100, 20, 80, 'green')
-
-canvas.create_oval(295, 165, 315, 185, fill='green', outline='green')
-canvas.create_oval(295, 245, 315, 265, fill='green', outline='green')
-
-canvas.create_oval(615, 165, 635, 185, fill='green', outline='green')
-canvas.create_oval(615, 245, 635, 265, fill='green', outline='green')
-
-
 def update():
+    seg_h1 = Segment(canvas, 20, 100, 20, 80, 'green')
+    seg_h2 = Segment(canvas, 170, 100, 20, 80, 'green')
+
+    seg_m1 = Segment(canvas, 340, 100, 20, 80, 'green')
+    seg_m2 = Segment(canvas, 490, 100, 20, 80, 'green')
+
+    seg_s1 = Segment(canvas, 630, 100, 20/2, 80/2, 'green')
+    seg_s2 = Segment(canvas, 700, 100, 20/2, 80/2, 'green')
+
+    canvas.create_oval(295, 165, 315, 185, fill='green', outline='green')
+    canvas.create_oval(295, 245, 315, 265, fill='green', outline='green')
+    
     now = datetime.datetime.now()
     hodiny = now.strftime('%H')
     minuty = now.strftime('%M')
@@ -112,7 +108,6 @@ def update():
     seg_s2.show(int(sekundy[1]))
 
     win.after(1000, update)
-
 
 update()
 win.mainloop()
