@@ -4,11 +4,11 @@ slova = []
 for words in txt:
     slova.append(words.strip())
 hadanka = random.choice(slova)
-final = ('*'*len(hadanka))
-print(final)
+final = (['*']*len(hadanka))
+print(''.join(final))
 while '*' in final:
     pokus = input(str('hadaj slovo: '))
     for i in range(len(hadanka)):
         if hadanka[i] == pokus:
-            final.replace(final[i], hadanka[i])
-    print(final)
+            final[i] = pokus
+    print(''.join(final))
